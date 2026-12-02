@@ -47,14 +47,34 @@
             background-color: #ffffff;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
             align-items: center;
             padding: 0 20px;
             z-index: 1000;
         }
 
+        .nav-brand {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .demo-badge {
+            background-color: #e8f4fd;
+            color: var(--primary-color);
+            border: 1px solid #bae6fd;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
         .nav-links {
             display: flex;
+            align-items: center;
             gap: 10px;
         }
 
@@ -73,6 +93,23 @@
         .nav-btn:hover, .nav-btn.active {
             color: var(--primary-color);
             background-color: #e8f4fd;
+        }
+
+        .reset-demo-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: all 0.2s;
+        }
+        .reset-demo-btn:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
         }
 
         /* メインコンテンツ枠 */
@@ -344,6 +381,11 @@
             overscroll-behavior: auto; 
         }
 
+        /* 管理企業一覧は企業1つ分大きく表示 */
+        #management-box .table-container {
+            max-height: 510px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -593,8 +635,8 @@
         /* 過去のESページ */
         .es-layout {
             display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 20px;
+            grid-template-columns: 320px 20px 1fr;
+            gap: 0;
             height: calc(100vh - var(--nav-height) - 50px);
             overflow: hidden;
         }
@@ -602,39 +644,108 @@
             background: white;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 15px;
+            padding: 15px 12px;
             display: flex;
             flex-direction: column;
             gap: 15px;
             height: 100%;
+            overflow: hidden;
+            min-width: 0;
+        }
+        .es-sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .es-sidebar-header h3,
+        .es-sidebar-header button {
+            flex-shrink: 0;
+        }
+        .es-sidebar h3,
+        .es-sidebar label,
+        .es-list-item,
+        .es-list-item strong,
+        .es-list-item div {
+            white-space: nowrap;
             overflow: hidden;
         }
         .es-search-box {
             display: flex;
             flex-direction: column;
             gap: 8px;
+            flex-shrink: 0;
         }
         .es-list {
             overflow-y: auto;
+            overflow-x: hidden;
             flex-grow: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             gap: 5px;
             padding-right: 4px;
         }
         .es-list-item {
+            flex-shrink: 0;
             padding: 10px;
             border: 1px solid var(--border-color);
             border-radius: 4px;
             cursor: pointer;
             font-size: 14px;
             background-color: #fafafa;
-            transition: all 0.2s;
+            transition: background-color 0.2s, border-color 0.2s;
         }
         .es-list-item:hover, .es-list-item.active {
             background-color: #e8f4fd;
             border-color: var(--primary-color);
         }
+
+        /* 境界リサイザー（細い破線＋縦中央に←→） */
+        .es-resizer {
+            position: relative;
+            width: 20px;
+            height: 100%;
+            cursor: col-resize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            touch-action: none;
+        }
+        .es-resizer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 1.5px dashed #94a3b8;
+            transition: border-color 0.2s;
+        }
+        .es-resizer:hover::before,
+        .es-resizer.dragging::before {
+            border-left-color: var(--primary-color);
+        }
+        .es-resizer-icon {
+            position: relative;
+            z-index: 1;
+            background-color: var(--bg-color);
+            color: #64748b;
+            font-size: 11px;
+            font-weight: bold;
+            line-height: 1;
+            padding: 3px 1px;
+            letter-spacing: -1px;
+            white-space: nowrap;
+            transition: color 0.2s;
+        }
+        .es-resizer:hover .es-resizer-icon,
+        .es-resizer.dragging .es-resizer-icon {
+            color: var(--primary-color);
+        }
+
         .es-main {
             background: white;
             border: 1px solid var(--border-color);
@@ -643,6 +754,7 @@
             height: 100%;
             overflow-y: auto;
             position: relative;
+            min-width: 0;
         }
         .es-view-header {
             margin-bottom: 15px;
@@ -691,7 +803,7 @@
             border-radius: 6px;
             border-left: 4px solid var(--primary-color);
         }
-        .qa-display-q { font-weight: bold; margin-bottom: 8px; font-size: 15px;}
+        .qa-display-q { font-weight: bold; margin-bottom: 8px; font-size: 15px; white-space: pre-wrap; }
         .qa-display-a { white-space: pre-wrap; font-size: 14px; color: #34495e;}
 
         .es-form-container {
@@ -731,10 +843,15 @@
 
     <!-- ナビゲーションバー -->
     <nav>
+        <div class="nav-brand">
+            <span>就活選考管理アシスタント Pro</span>
+            <span class="demo-badge">DEMO</span>
+        </div>
         <div class="nav-links">
             <button class="nav-btn active" onclick="switchPage('company-page', this)">選考企業</button>
             <button class="nav-btn" onclick="switchPage('calendar-page', this)">カレンダー</button>
             <button class="nav-btn" onclick="switchPage('es-page', this)">過去のES</button>
+            <button type="button" class="reset-demo-btn" onclick="resetToSampleData()" title="サンプルデータを初期状態に戻します">🔄 サンプル初期化</button>
         </div>
     </nav>
 
@@ -854,9 +971,10 @@
                                 <div class="checkbox-group" id="f-test-types">
                                     <label class="checkbox-label"><input type="checkbox" value="SPI"> SPI</label>
                                     <label class="checkbox-label"><input type="checkbox" value="玉手箱"> 玉手箱</label>
+                                    <label class="checkbox-label"><input type="checkbox" value="CAB"> CAB</label>
                                     <label class="checkbox-label"><input type="checkbox" value="GAB"> GAB</label>
+                                    <label class="checkbox-label"><input type="checkbox" value="TG-web"> TG-web</label>
                                     <label class="checkbox-label"><input type="checkbox" value="独自"> 独自</label>
-                                    <label class="checkbox-label"><input type="checkbox" value="なし"> なし</label>
                                 </div>
                             </div>
 
@@ -1013,11 +1131,11 @@
 
         <!-- ==================== ページ3: 過去のES ==================== -->
         <div id="es-page" class="page">
-            <div class="es-layout">
+            <div class="es-layout" id="es-layout">
                 
                 <!-- 左サイドバー（企業名リスト） -->
-                <div class="es-sidebar">
-                    <div style="display:flex; justify-content: space-between; align-items:center;">
+                <div class="es-sidebar" id="es-sidebar">
+                    <div class="es-sidebar-header">
                         <h3>ES履歴企業一覧</h3>
                         <button class="btn" style="padding: 5px 10px; font-size:12px;" onclick="showEsForm()">＋ 新規作成</button>
                     </div>
@@ -1038,6 +1156,11 @@
                     <div class="es-list" id="es-list-container">
                         <!-- JSで生成 -->
                     </div>
+                </div>
+
+                <!-- 境界リサイザー -->
+                <div class="es-resizer" id="es-resizer" title="ホールド（ドラッグ）して幅を調整">
+                    <span class="es-resizer-icon">←→</span>
                 </div>
 
                 <!-- 右メイン領域 -->
@@ -1083,11 +1206,205 @@
     </div>
 
     <script>
-        // ==================== データ＆初期設定 ====================
+        // ==================== サンプルデータ生成ロジック ====================
         const DEFAULT_INDUSTRIES = ["IT・通信", "メーカー", "インフラ・サービス", "広告・マスコミ", "金融・銀行", "商社", "その他"];
 
-        let companies = JSON.parse(localStorage.getItem('shukatsu_companies')) || [];
-        let esRecords = JSON.parse(localStorage.getItem('shukatsu_es')) || [];
+        function getRelativeDateStr(offsetDays) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function createSampleCompanies() {
+            return [
+                {
+                    id: 1001,
+                    industry: "IT・通信",
+                    name: "株式会社ネクストクラウド",
+                    status: "ES作成中",
+                    loginId: "next_taro27",
+                    loginPw: "Cloud#2027!",
+                    url: "https://example.com/nextcloud",
+                    esDate: getRelativeDateStr(2), // 2日後（赤アラート）
+                    esStatus: "未",
+                    testDate: getRelativeDateStr(5), // 5日後（黄アラート）
+                    testStatus: "未",
+                    testTypes: ["玉手箱"],
+                    ocDates: [{ start: getRelativeDateStr(-10), end: getRelativeDateStr(-9) }],
+                    interviewDates: [],
+                    order: 0,
+                    timestamp: Date.now() - 500000
+                },
+                {
+                    id: 1002,
+                    industry: "IT・通信",
+                    name: "KDDIデジタルソリューションズ株式会社",
+                    status: "選考中",
+                    loginId: "kddi_ds_0891",
+                    loginPw: "Pass9876$",
+                    url: "https://example.com/kddi-ds",
+                    esDate: getRelativeDateStr(-7),
+                    esStatus: "済",
+                    testDate: getRelativeDateStr(-5),
+                    testStatus: "済",
+                    testTypes: ["SPI", "独自"],
+                    ocDates: [],
+                    interviewDates: [getRelativeDateStr(4)], // 4日後（面接予定）
+                    order: 1,
+                    timestamp: Date.now() - 400000
+                },
+                {
+                    id: 1003,
+                    industry: "メーカー",
+                    name: "東都精密エレクトロニクス株式会社",
+                    status: "結果待ち",
+                    loginId: "toto_elec_112",
+                    loginPw: "Elec@5544",
+                    url: "https://example.com/toto-elec",
+                    esDate: getRelativeDateStr(-12),
+                    esStatus: "済",
+                    testDate: getRelativeDateStr(-10),
+                    testStatus: "済",
+                    testTypes: ["SPI"],
+                    ocDates: [],
+                    interviewDates: [getRelativeDateStr(-2), getRelativeDateStr(9)],
+                    order: 2,
+                    timestamp: Date.now() - 300000
+                },
+                {
+                    id: 1004,
+                    industry: "商社",
+                    name: "丸菱グローバル貿易株式会社",
+                    status: "プレエントリー済み",
+                    loginId: "marubishi_99",
+                    loginPw: "Trade_2027",
+                    url: "https://example.com/marubishi",
+                    esDate: getRelativeDateStr(6), // 6日後（黄アラート）
+                    esStatus: "未",
+                    testDate: getRelativeDateStr(10),
+                    testStatus: "未",
+                    testTypes: ["TG-web"],
+                    ocDates: [{ start: getRelativeDateStr(1), end: getRelativeDateStr(1) }], // 明日（OC・IS）
+                    interviewDates: [],
+                    order: 3,
+                    timestamp: Date.now() - 200000
+                },
+                {
+                    id: 1005,
+                    industry: "金融・銀行",
+                    name: "みずほみらい信託銀行株式会社",
+                    status: "内定",
+                    loginId: "mirai_trust_77",
+                    loginPw: "Trust#1234",
+                    url: "https://example.com/mirai-trust",
+                    esDate: getRelativeDateStr(-30),
+                    esStatus: "済",
+                    testDate: getRelativeDateStr(-25),
+                    testStatus: "済",
+                    testTypes: ["玉手箱", "GAB"],
+                    ocDates: [],
+                    interviewDates: [getRelativeDateStr(-18), getRelativeDateStr(-8)],
+                    order: 4,
+                    timestamp: Date.now() - 100000
+                },
+                {
+                    id: 1006,
+                    industry: "広告・マスコミ",
+                    name: "株式会社クリエイティブメディア",
+                    status: "選考終了",
+                    loginId: "cm_entry_404",
+                    loginPw: "Media!2027",
+                    url: "https://example.com/creative-media",
+                    esDate: getRelativeDateStr(-20),
+                    esStatus: "済",
+                    testDate: "",
+                    testStatus: "対象外",
+                    testTypes: [],
+                    ocDates: [],
+                    interviewDates: [getRelativeDateStr(-14)],
+                    order: 5,
+                    timestamp: Date.now() - 50000
+                }
+            ];
+        }
+
+        function createSampleEsRecords() {
+            return [
+                {
+                    id: 2001,
+                    companyName: "KDDIデジタルソリューションズ株式会社",
+                    stage: "夏インターン",
+                    createdAt: Date.now() - 600000,
+                    qaPairs: [
+                        {
+                            question: "学生時代に最も力を入れて取り組んだことを教えてください。（400字以内）",
+                            answer: "所属する情報工学サークルの運営リーダーとして、新入生の定着率向上に取り組みました。例年、プログラミング未経験の新入生が専門用語の多さに挫折し、夏までに半数近くが離脱してしまう課題がありました。そこで私は、経験者と未経験者をペアにするメンター制度を導入し、基礎から段階的に学べるハンズオン資料を整備しました。その結果、1年後の定着率を52%から88%へ改善し、学園祭では全員でWebアプリを展示することができました。"
+                        },
+                        {
+                            question: "本インターンシップで学びたいことは何ですか。（300字以内）",
+                            answer: "通信インフラとデジタル技術を掛け合わせ、社会課題を解決するサービス設計のプロセスを実践的に学びたいです。大学での個人開発では技術実装に意識が向きがちでしたが、貴社のビジネス現場における顧客視点での要件定義やUI/UX設計の考え方を吸収し、自身のエンジニアリング視座を高めたいと考えています。"
+                        }
+                    ]
+                },
+                {
+                    id: 2002,
+                    companyName: "KDDIデジタルソリューションズ株式会社",
+                    stage: "本選考",
+                    createdAt: Date.now() - 300000,
+                    qaPairs: [
+                        {
+                            question: "当社を志望する理由と、入社後に実現したいことを教えてください。（400字以内）",
+                            answer: "人々の生活に不可欠な通信基盤を軸に、AIやクラウド技術を用いて企業のDXから生活者の体験変革まで幅広く牽引している点に魅力を感じ志望しました。就職活動を通じて自身の課題を解決するWeb管理ツールを開発した経験から、技術の力で日々の業務や暮らしの煩雑さを解消する喜びにやりがいを感じています。入社後は、ユーザー視点に立ったサービス企画・開発に携わり、誰もが直感的に使いこなせる社会インフラの構築に貢献したいです。"
+                        },
+                        {
+                            question: "困難を乗り越えた経験と、そこから得た学びを教えてください。（300字以内）",
+                            answer: "アルバイト先の学習塾で、生徒の質問対応の待ち時間が長く満足度が低下していた課題を解決しました。講師間の情報共有不足が原因と分析し、よく出る質問と解説をまとめた検索可能な共有シートを作成・運用しました。結果、対応時間を約4割短縮でき、現場の課題を仕組み化によって解決する力を培いました。"
+                        }
+                    ]
+                },
+                {
+                    id: 2003,
+                    companyName: "みずほみらい信託銀行株式会社",
+                    stage: "本選考",
+                    createdAt: Date.now() - 200000,
+                    qaPairs: [
+                        {
+                            question: "信託銀行を志望する理由をお書きください。（300字以内）",
+                            answer: "従来の銀行業務にとどまらず、資産運用・不動産・相続など多様な専門機能を組み合わせ、顧客の長期的な課題にオーダーメイドで応えられる点に魅力を感じました。表面的なニーズだけでなく背景にある本質的な課題を汲み取り、信頼を軸に長く寄り添える点に自身の強みである傾聴力を活かせると確信しています。"
+                        }
+                    ]
+                },
+                {
+                    id: 2004,
+                    companyName: "株式会社クリエイティブメディア",
+                    stage: "秋・冬インターン",
+                    createdAt: Date.now() - 100000,
+                    qaPairs: [
+                        {
+                            question: "最近気になったデジタルサービスとその理由を教えてください。（300字以内）",
+                            answer: "音声配信プラットフォームの双方向機能に注目しています。従来のマスメディアとは異なり、リスナーのコメントが即座に番組構成へ反映される体験設計により、熱量の高いコミュニティが形成されている点に新しいメディアの可能性を感じました。"
+                        }
+                    ]
+                }
+            ];
+        }
+
+        // ==================== データ初期化＆読み込み ====================
+        const hasVisitedDemo = localStorage.getItem('shukatsu_demo_initialized');
+        let companies = JSON.parse(localStorage.getItem('shukatsu_companies'));
+        let esRecords = JSON.parse(localStorage.getItem('shukatsu_es'));
+
+        if (!hasVisitedDemo || !companies || !esRecords) {
+            companies = createSampleCompanies();
+            esRecords = createSampleEsRecords();
+            localStorage.setItem('shukatsu_companies', JSON.stringify(companies));
+            localStorage.setItem('shukatsu_es', JSON.stringify(esRecords));
+            localStorage.setItem('shukatsu_industry_order', JSON.stringify(DEFAULT_INDUSTRIES));
+            localStorage.setItem('shukatsu_demo_initialized', 'true');
+        }
 
         companies = companies.map((c, idx) => {
             if (c.industry === "マスコミ") c.industry = "広告・マスコミ";
@@ -1111,7 +1428,7 @@
         });
         localStorage.setItem('shukatsu_companies', JSON.stringify(companies));
 
-        let industryOrder = JSON.parse(localStorage.getItem('shukatsu_industry_order')) || DEFAULT_INDUSTRIES;
+        let industryOrder = JSON.parse(localStorage.getItem('shukatsu_industry_order')) || [...DEFAULT_INDUSTRIES];
         industryOrder = industryOrder.map(ind => ind === "マスコミ" ? "広告・マスコミ" : (ind === "金融" ? "金融・銀行" : ind));
         
         industryOrder = industryOrder.filter(i => i !== 'その他');
@@ -1126,7 +1443,27 @@
 
         window.onload = function() {
             initApp();
+            initEsResizer();
+            // 初回表示時にサンプルES（KDDIデジタルソリューションズ株式会社）を自動選択状態にする
+            if (esRecords.length > 0 && !selectedEsCompany) {
+                selectEsCompany(esRecords[0].companyName, null, true);
+            }
         };
+
+        function resetToSampleData() {
+            if (confirm('データを初期のサンプル状態にリセットしますか？')) {
+                companies = createSampleCompanies();
+                esRecords = createSampleEsRecords();
+                industryOrder = [...DEFAULT_INDUSTRIES];
+                selectedEsCompany = null;
+                saveData();
+                initApp();
+                if (esRecords.length > 0) {
+                    selectEsCompany(esRecords[0].companyName, null, true);
+                }
+                alert('サンプルデータを初期状態に戻しました。');
+            }
+        }
 
         function saveData() {
             localStorage.setItem('shukatsu_companies', JSON.stringify(companies));
@@ -1395,6 +1732,9 @@
             sortCompaniesByDefault();
             renderCompanies();
             renderEsList();
+            updateEsSearchSuggest();
+            updateManagementSuggest();
+            updateCompanySuggest();
         }
 
         function addOcDateInput(startVal = '', endVal = '') {
@@ -1868,6 +2208,9 @@
                 saveData();
                 renderCompanies();
                 renderEsList();
+                updateEsSearchSuggest();
+                updateManagementSuggest();
+                updateCompanySuggest();
             }
             draggedCompanyId = null;
         }
@@ -2049,6 +2392,53 @@
 
         // ==================== ページ3: 過去のES ====================
         
+        function initEsResizer() {
+            const layout = document.getElementById('es-layout');
+            const resizer = document.getElementById('es-resizer');
+            if (!layout || !resizer) return;
+
+            const MAX_WIDTH = 320; // 初期境界位置（上限）
+            const MIN_WIDTH = 46;  // 一番左1文字だけが表示される可動幅
+
+            let isResizing = false;
+
+            const startResize = (e) => {
+                isResizing = true;
+                resizer.classList.add('dragging');
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            };
+
+            const doResize = (clientX) => {
+                if (!isResizing) return;
+                const layoutRect = layout.getBoundingClientRect();
+                let newWidth = clientX - layoutRect.left - 10;
+                newWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, newWidth));
+                layout.style.gridTemplateColumns = `${newWidth}px 20px 1fr`;
+            };
+
+            const stopResize = () => {
+                if (!isResizing) return;
+                isResizing = false;
+                resizer.classList.remove('dragging');
+                document.body.style.cursor = '';
+                document.body.style.userSelect = '';
+            };
+
+            resizer.addEventListener('mousedown', startResize);
+            document.addEventListener('mousemove', (e) => doResize(e.clientX));
+            document.addEventListener('mouseup', stopResize);
+
+            resizer.addEventListener('touchstart', startResize, { passive: false });
+            document.addEventListener('touchmove', (e) => {
+                if (isResizing && e.touches.length > 0) {
+                    doResize(e.touches[0].clientX);
+                }
+            }, { passive: false });
+            document.addEventListener('touchend', stopResize);
+        }
+
         function autoResizeTextarea(el) {
             if(!el) return;
             el.style.height = 'auto';
@@ -2177,7 +2567,6 @@
             return { companyName, targetRecordId };
         }
 
-        // 【修正点】「遷移しますか？」で確認し、「はい」で保存して遷移、「いいえ」で遷移せず継続編集
         function checkAndHandleUnsavedEsChanges() {
             const formSection = document.getElementById('es-form-section');
             if (!formSection || !formSection.classList.contains('active')) {
@@ -2187,12 +2576,11 @@
             const saveConfirmed = confirm("遷移しますか？");
             if (saveConfirmed) {
                 const result = saveEsFormData();
-                if (!result) return false; // 入力不備がある場合は画面を保持
+                if (!result) return false;
                 hideEsForm();
                 initApp();
                 return true;
             } else {
-                // 「いいえ（キャンセル）」の場合は遷移せず、引き続き作成・編集画面を維持
                 return false;
             }
         }
@@ -2211,53 +2599,9 @@
             }
         });
 
-        function updateCompanySuggest() {
-            const datalist = document.getElementById('company-suggest-list');
-            if(!datalist) return;
-            datalist.innerHTML = '';
-            const names = [...new Set(companies.map(c => c.name))];
-            names.forEach(name => {
-                const opt = document.createElement('option');
-                opt.value = name;
-                datalist.appendChild(opt);
-            });
-        }
-
-        function updateEsSearchSuggest() {
-            const datalist = document.getElementById('es-search-suggest-list');
-            if(!datalist) return;
-            datalist.innerHTML = '';
-            const names = [...new Set(esRecords.map(r => r.companyName))];
-            names.forEach(name => {
-                const opt = document.createElement('option');
-                opt.value = name;
-                datalist.appendChild(opt);
-            });
-        }
-
-        function updateManagementSuggest() {
-            const datalist = document.getElementById('management-suggest-list');
-            if(!datalist) return;
-            datalist.innerHTML = '';
-            const names = [...new Set(companies.map(c => c.name))];
-            names.forEach(name => {
-                const opt = document.createElement('option');
-                opt.value = name;
-                datalist.appendChild(opt);
-            });
-        }
-
-        function renderEsList(filteredRecords = null) {
-            const container = document.getElementById('es-list-container');
-            container.innerHTML = '';
-            const list = filteredRecords || esRecords;
-
-            if(list.length === 0) {
-                container.innerHTML = '<p style="font-size:12px; color:#7f8c8d; text-align:center; padding:20px;">該当するESがありません。</p>';
-                return;
-            }
-
-            const esCompanyNames = new Set(list.map(r => r.companyName));
+        // ES履歴企業一覧と同じ順序（管理企業一覧の並び順＋管理外企業）で企業名リストを取得
+        function getOrderedEsCompanyNames(recordsList = esRecords) {
+            const esCompanyNames = new Set(recordsList.map(r => r.companyName));
 
             sortCompaniesByDefault();
             const sortedCompanyNames = companies.map(c => c.name);
@@ -2273,6 +2617,87 @@
                     orderedCompanyNames.push(name);
                 }
             });
+            return orderedCompanyNames;
+        }
+
+        function updateCompanySuggest() {
+            const datalist = document.getElementById('company-suggest-list');
+            if(!datalist) return;
+            datalist.innerHTML = '';
+            sortCompaniesByDefault();
+            const names = [...new Set(companies.map(c => c.name))];
+            names.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                datalist.appendChild(opt);
+            });
+        }
+
+        // 企業検索候補（datalist）：選考終了ステータスの企業は最下部に配置
+        function updateEsSearchSuggest() {
+            const datalist = document.getElementById('es-search-suggest-list');
+            if(!datalist) return;
+            datalist.innerHTML = '';
+            const orderedNames = getOrderedEsCompanyNames(esRecords);
+
+            const activeNames = [];
+            const archivedNames = [];
+            orderedNames.forEach(name => {
+                const matchedCompanies = companies.filter(c => c.name === name);
+                const isArchived = matchedCompanies.length > 0 && matchedCompanies.every(c => c.status === '選考終了');
+                if (isArchived) {
+                    archivedNames.push(name);
+                } else {
+                    activeNames.push(name);
+                }
+            });
+
+            [...activeNames, ...archivedNames].forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                datalist.appendChild(opt);
+            });
+        }
+
+        function updateManagementSuggest() {
+            const datalist = document.getElementById('management-suggest-list');
+            if(!datalist) return;
+            datalist.innerHTML = '';
+            sortCompaniesByDefault();
+            const names = [...new Set(companies.map(c => c.name))];
+            names.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                datalist.appendChild(opt);
+            });
+        }
+
+        // 検索条件に基づいたESレコードを取得するヘルパー関数
+        function getFilteredEsRecords() {
+            const compQuery = document.getElementById('search-company') ? document.getElementById('search-company').value.toLowerCase().trim() : '';
+            const qQuery = document.getElementById('search-q') ? document.getElementById('search-q').value.toLowerCase().trim() : '';
+            let results = esRecords;
+
+            if (compQuery !== '') {
+                results = results.filter(r => r.companyName.toLowerCase().includes(compQuery));
+            }
+            if (qQuery !== '') {
+                results = results.filter(r => r.qaPairs.some(qa => (qa.question + qa.answer).toLowerCase().includes(qQuery)));
+            }
+            return results;
+        }
+
+        function renderEsList(filteredRecords = null) {
+            const container = document.getElementById('es-list-container');
+            container.innerHTML = '';
+            const list = filteredRecords || getFilteredEsRecords();
+
+            if(list.length === 0) {
+                container.innerHTML = '<p style="font-size:12px; color:#7f8c8d; text-align:center; padding:20px;">該当するESがありません。</p>';
+                return;
+            }
+
+            const orderedCompanyNames = getOrderedEsCompanyNames(list);
 
             orderedCompanyNames.forEach(compName => {
                 const records = list.filter(r => r.companyName === compName);
@@ -2304,11 +2729,23 @@
             document.getElementById('es-form-section').classList.remove('active');
             document.getElementById('es-view-section').style.display = 'block';
 
-            const records = esRecords.filter(r => r.companyName === companyName);
+            const searchQVal = document.getElementById('search-q') ? document.getElementById('search-q').value.trim() : '';
+
+            // 対象企業の全ESレコードを取得
+            const allCompanyRecords = esRecords.filter(r => r.companyName === companyName);
+
+            // キーワード検索がある場合、キーワードを含む選考段階（ES）のみに抽出
+            let records = allCompanyRecords;
+            if (searchQVal !== '') {
+                const lowerQ = searchQVal.toLowerCase();
+                records = allCompanyRecords.filter(r => r.qaPairs.some(qa => (qa.question + qa.answer).toLowerCase().includes(lowerQ)));
+            }
+
             const content = document.getElementById('es-view-content');
 
             if (!records || records.length === 0) {
-                content.innerHTML = '<p style="color:#7f8c8d; text-align:center; margin-top:50px;">この企業のESデータはありません。</p>';
+                content.innerHTML = '<p style="color:#7f8c8d; text-align:center; margin-top:50px;">検索キーワードに一致するESがこの企業にはありません。</p>';
+                renderEsList();
                 return;
             }
 
@@ -2318,16 +2755,15 @@
             }
 
             let tabsHtml = '';
-            records.forEach((r, idx) => {
+            records.forEach((r) => {
+                const originalIndex = allCompanyRecords.findIndex(orig => orig.id === r.id) + 1;
                 const isCurrent = (r.id === activeEs.id);
                 tabsHtml += `
                     <button class="stage-tab-btn ${isCurrent ? 'active' : ''}" onclick="selectEsCompany('${companyName}', ${r.id}, true)">
-                        ${idx + 1}. ${r.stage}
+                        ${originalIndex}. ${r.stage}
                     </button>
                 `;
             });
-
-            const searchQVal = document.getElementById('search-q') ? document.getElementById('search-q').value.trim() : '';
 
             let qaHtml = '';
             activeEs.qaPairs.forEach(qa => {
@@ -2425,20 +2861,18 @@
         }
 
         function searchEs() {
-            const compQuery = document.getElementById('search-company').value.toLowerCase().trim();
-            const qQuery = document.getElementById('search-q').value.toLowerCase().trim();
-            let results = esRecords;
+            const filteredResults = getFilteredEsRecords();
+            renderEsList(filteredResults);
 
-            if (compQuery !== '') {
-                results = results.filter(r => r.companyName.toLowerCase().includes(compQuery));
-            }
-            if (qQuery !== '') {
-                results = results.filter(r => r.qaPairs.some(qa => (qa.question + qa.answer).toLowerCase().includes(qQuery)));
-            }
-            renderEsList(results);
-
-            if (selectedEsCompany) {
+            const matchingCompanies = new Set(filteredResults.map(r => r.companyName));
+            if (selectedEsCompany && matchingCompanies.has(selectedEsCompany)) {
                 selectEsCompany(selectedEsCompany, null, true);
+            } else if (selectedEsCompany && !matchingCompanies.has(selectedEsCompany)) {
+                selectedEsCompany = null;
+                const content = document.getElementById('es-view-content');
+                if (content) {
+                    content.innerHTML = '<p style="color:#7f8c8d; text-align:center; margin-top:50px;">検索条件に一致する企業を左側リストから選択してください。</p>';
+                }
             }
         }
 
